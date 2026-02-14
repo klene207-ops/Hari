@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Baboo 💫</title>
+
+  <style>
+    :root{
+      --card:#ffffffcc;
+      --text:#1d1d1f;
+      --muted:#6b6b75;
+      --border:#f0d6e6;
+      --shadow: 0 20px 60px rgba(0,0,0,.08);
+      --radius: 22px;
+      --pink1:#ffe0ef;
+      --pink2:#fff2f9;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background:
+        radial-gradient(900px 700px at 15% 10%, #ffd1e7, transparent 55%),
+        radial-gradient(900px 700px at 85% 20%, #ffe6f2, transparent 55%),
+        radial-gradient(900px 700px at 55% 90%, #fff3d6, transparent 60%),
+        linear-gradient(180deg, #fff3fa, #fff7fc);
+      color:var(--text);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:16px;
+      overflow-x:hidden;
+    }
+
+    /* floating hearts */
+    .hearts{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      z-index:0;
+    }
+    .heart{
+      position:absolute;
+      bottom:-30px;
+      font-size:14px;
+      opacity:.18;
+      animation: floatUp 10s linear infinite;
+      filter: blur(.1px);
+    }
+    @keyframes floatUp{
+      0%{ transform: translateY(0) translateX(0) scale(1); opacity:.0 }
+      10%{ opacity:.18 }
+      100%{ transform: translateY(-120vh) translateX(25px) scale(1.2); opacity:0 }
+    }
+
+    .wrap{
+      width:min(420px, 100%);
+      position:relative;
+      z-index:2;
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      box-shadow:var(--shadow);
+      border-radius:var(--radius);
+      padding:18px;
+      backdrop-filter: blur(10px);
+      position:relative;
+      overflow:hidden;
+      isolation:isolate;
+    }
+
+    /* pastel blobs behind the card */
+    .card::before,
+    .card::after{
+      content:"";
+      position:absolute;
+      inset:auto;
+      width:260px;
+      height:260px;
+      border-radius:999px;
+      filter: blur(18px);
+      opacity:.55;
+      z-index:-1;
+      pointer-events:none;
+    }
+    .card::before{
+      top:-90px;
+      left:-90px;
+      background: radial-gradient(circle at 30% 30%, #ffd0e6, #ffeef7, transparent 65%);
+    }
+    .card::after{
+      bottom:-110px;
+      right:-110px;
+      background: radial-gradient(circle at 30% 30%, #ffd9ef, #fff2f9, transparent 65%);
+    }
+
+    .topTag{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:10px;
+    }
+
+    .pill{
+      font-size:12px;
+      color:#7a4d63;
+      border:1px solid #f2cde0;
+      padding:6px 10px;
+      border-radius:999px;
+      background:#fff;
+      white-space:nowrap;
+      font-weight:800;
+    }
+
+    h1{
+      margin:6px 0 8px;
+      font-size:26px;
+      letter-spacing:-0.5px;
+      line-height:1.15;
+    }
+
+    p{
+      margin:0 0 14px;
+      color:var(--muted);
+      line-height:1.5;
+      font-size:14px;
+    }
+
+    .question{
+      margin-top:8px;
+      font-size:16px;
+      color:#2a2a2e;
+    }
+
+    .btnRow{
+      display:flex;
+      gap:10px;
+      margin-top:14px;
+    }
+
+    button{
+      flex:1;
+      border-radius:16px;
+      padding:13px 14px;
+      border:1px solid #f2cde0;
+      background:#fff;
+      font-weight:900;
+      cursor:pointer;
+      font-size:15px;
+      transition: transform .08s ease, box-shadow .2s ease;
+      box-shadow: 0 10px 22px rgba(0,0,0,.06);
+    }
+
+    button:active{
+      transform: translateY(1px) scale(0.99);
+      box-shadow: 0 6px 16px rgba(0,0,0,.06);
+    }
+
+    .yesBtn{
+      background: #111;
+      color:#fff;
+      border-color:#111;
+      position:relative;
+      overflow:visible;
+    }
+
+    .noBtn{
+      background:#fff;
+      color:#111;
+    }
+
+    /* Tiny Bubu-Dudu sticker near YES */
+    .bubu{
+      position:absolute;
+      right:-8px;
+      top:-18px;
+      width:56px;
+      height:56px;
+      border-radius:18px;
+      border:1px solid #f2cde0;
+      background: linear-gradient(180deg, #fff, #fff0f8);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:26px;
+      box-shadow: 0 10px 25px rgba(0,0,0,.08);
+      animation: bubuBounce 1.4s ease-in-out infinite;
+      transform-origin: 60% 80%;
+    }
+
+    @keyframes bubuBounce{
+      0%,100%{ transform: translateY(0) rotate(-2deg) }
+      50%{ transform: translateY(-6px) rotate(2deg) }
+    }
+
+    /* screens */
+    .screen{ display:none; }
+    .screen.active{ display:block; }
+
+    .divider{
+      height:1px;
+      background:#f2cde0;
+      margin:14px 0;
+    }
+
+    /* PROS one-by-one card */
+    .prosCard{
+      border:1px solid #f2cde0;
+      background:#fff;
+      border-radius:20px;
+      padding:14px 14px;
+      box-shadow: 0 12px 28px rgba(0,0,0,.07);
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      animation: popIn .18s ease;
+    }
+    @keyframes popIn{
+      from{ transform: translateY(6px); opacity:.2 }
+      to{ transform: translateY(0); opacity:1 }
+    }
+
+    .emoji{
+      width:38px;
+      height:38px;
+      border-radius:16px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: linear-gradient(180deg, #fff, #fff0f8);
+      border:1px solid #f2cde0;
+      flex:0 0 auto;
+      font-size:20px;
+    }
+
+    .prosText{
+      font-size:14px;
+      color:#2b2b30;
+      line-height:1.45;
+      margin-top:2px;
+      font-weight:700;
+    }
+
+    .meme{
+      margin-top:12px;
+      border-radius:18px;
+      overflow:hidden;
+      border:1px solid #f2cde0;
+      background:#fff;
+      box-shadow: 0 12px 28px rgba(0,0,0,.08);
+    }
+
+    .meme img{
+      width:100%;
+      display:block;
+      max-height:320px;
+      object-fit:cover;
+    }
+
+    .smallNote{
+      font-size:12px;
+      color:var(--muted);
+      margin-top:10px;
+      font-weight:700;
+    }
+
+    .navRow{
+      display:flex;
+      gap:10px;
+      margin-top:14px;
+    }
+
+    .secondary{
+      background:#fff;
+      color:#111;
+      font-weight:900;
+    }
+
+    .primary{
+      background:#111;
+      color:#fff;
+      border-color:#111;
+    }
+
+    .muteBtn{
+      border-radius:999px;
+      padding:7px 10px;
+      font-size:12px;
+      font-weight:900;
+      border:1px solid #f2cde0;
+      background:#fff;
+      cursor:pointer;
+      box-shadow: 0 10px 22px rgba(0,0,0,.06);
+      flex:0 0 auto;
+    }
+
+    .endName{
+      margin-top:14px;
+      font-size:13px;
+      color:#7a4d63;
+      text-align:right;
+      font-weight:900;
+    }
+
+    /* cat couple */
+    .catCouple{
+      margin-top:14px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:10px 12px;
+      border:1px dashed #f2cde0;
+      border-radius:18px;
+      background: rgba(255,255,255,.75);
+    }
+
+    .catCouple .cat{
+      font-size:26px;
+      animation: catWiggle 1.6s ease-in-out infinite;
+    }
+    .catCouple .cat:nth-child(3){
+      animation-delay:.2s;
+    }
+    .catCouple .txt{
+      font-size:13px;
+      color:#7a4d63;
+      font-weight:900;
+    }
+
+    @keyframes catWiggle{
+      0%,100%{ transform: translateY(0) rotate(-2deg) }
+      50%{ transform: translateY(-5px) rotate(2deg) }
+    }
+
+    .counter{
+      margin-top:10px;
+      font-size:12px;
+      color:#7a4d63;
+      font-weight:900;
+      text-align:center;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- floating hearts layer -->
+<div class="hearts" id="hearts"></div>
+
+<div class="wrap">
+  <div class="card">
+
+    <div class="topTag">
+      <div class="pill">My Yapapapaaa</div>
+      <button class="muteBtn" id="muteBtn">🔇 tap for sound</button>
+    </div>
+
+    <!-- SCREEN 1 -->
+    <div class="screen active" id="screen1">
+      <h1>Oye Baboo…</h1>
+      <p>this is your cutie 😉</p>
+
+      <p class="question"><b>Will you be my Valentine?</b></p>
+
+      <div class="btnRow">
+        <button class="yesBtn" id="yesBtn">
+          Yes
+          <div class="bubu" title="bubu dudu vibes">🐻🐻</div>
+        </button>
+        <button class="noBtn" id="noBtn">No</button>
+      </div>
+
+      <p class="smallNote">(Pick wisely, Bochilike. 😌)</p>
+    </div>
+
+    <!-- SCREEN YES -->
+    <div class="screen" id="screenYes">
+      <h1>Good boy 😌</h1>
+      <p>Happy Valentine’s Day, baboo.</p>
+
+      <div class="divider"></div>
+
+      <p><b>Pros of dating me:</b></p>
+
+      <div id="prosOneCard"></div>
+      <div id="memeSpot"></div>
+      <div class="counter" id="counter"></div>
+
+      <div class="navRow">
+        <button class="secondary" id="prevPros">Back</button>
+        <button class="primary" id="nextPros">Next</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="catCouple">
+        <div class="cat">🐱</div>
+        <div class="txt">bubu + dudu energy only</div>
+        <div class="cat">🐱</div>
+      </div>
+
+      <p class="smallNote">
+        Aye… gendu. The list is big. Sab idhar nahi bol sakthi.
+        Toh chup chaap yes pick kar 😌
+      </p>
+
+      <div class="endName">— Lavanya</div>
+    </div>
+
+    <!-- SCREEN NO -->
+    <div class="screen" id="screenNo">
+      <h1>Hmm… okay 😼</h1>
+      <p>Before you decide… would you like to know the pros & cons?</p>
+
+      <div class="navRow">
+        <button class="secondary" id="backBtn">Go back</button>
+        <button class="primary" id="prosConsBtn">Show me</button>
+      </div>
+    </div>
+
+    <!-- SCREEN PROS/CONS -->
+    <div class="screen" id="screenPC">
+      <h1>Pros & Cons</h1>
+      <p>Let’s be logical, pookie. 😌</p>
+
+      <div class="divider"></div>
+
+      <p><b>Cons:</b></p>
+      <div class="prosCard">
+        <div class="emoji">😼</div>
+        <div class="prosText">
+          Cons? There are no cons.<br/>
+          <span style="color:#6b6b75; font-weight:700;">(naughty cat has spoken.)</span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <p><b>So… what do we do now?</b></p>
+
+      <div class="navRow">
+        <button class="secondary" id="pcBack">Back</button>
+        <button class="primary" id="finalYes">Okay okay… YES</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- AUDIO: cute meme-ish ukulele vibe (royalty free) -->
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3b52f0c6fd.mp3?filename=cute-ukulele-11265.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  // floating hearts generator
+  const hearts = document.getElementById("hearts");
+  const heartChars = ["💗","💖","💕","💞"];
+
+  function spawnHeart(){
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.textContent = heartChars[Math.floor(Math.random()*heartChars.length)];
+    h.style.left = Math.random()*100 + "vw";
+    h.style.animationDuration = (8 + Math.random()*6) + "s";
+    h.style.fontSize = (12 + Math.random()*10) + "px";
+    h.style.opacity = (0.10 + Math.random()*0.12);
+    hearts.appendChild(h);
+
+    setTimeout(()=> h.remove(), 14000);
+  }
+
+  setInterval(spawnHeart, 650);
+  for(let i=0;i<10;i++) spawnHeart();
+
+  // Convert Google Drive share links to direct embed links
+  function driveToDirect(url){
+    const match = url.match(/\/d\/([^\/]+)\//);
+    if(!match) return url;
+    return "https://drive.google.com/uc?export=view&id=" + match[1];
+  }
+
+  // Your meme links
+  const memeLinks = [
+    "https://drive.google.com/file/d/1B77wS8tWiB7KaqxpmsXsS3S6Uxhr7C3O/view?usp=drive_link",
+    "https://drive.google.com/file/d/1LYCIBXI8TyP0B-g36G9qfoQWHdRXGsif/view?usp=drive_link",
+    "https://drive.google.com/file/d/1ITMumudEuN9dvTIWdmThkVU-JLNvJR3z/view?usp=drive_link",
+    "https://drive.google.com/file/d/1_prbtD3Ey3jziSfODUt0k3nqHdlwc0jo/view?usp=drive_link",
+    "https://drive.google.com/file/d/1Qs6A9ZerSK4NpkfE0z9ZFeC1LjRlO4PQ/view?usp=drive_link",
+    "https://drive.google.com/file/d/1i7HsE6kmzupT8y7u93MiM4jnmgVq4_GD/view?usp=drive_link",
+    "https://drive.google.com/file/d/1NvO_7Ix5T70pijHKm0dMyiTNs8i1pckh/view?usp=drive_link",
+    "https://drive.google.com/file/d/1GwOg9PQ6T6ghTheCYGDRGQhaJiB98JeJ/view?usp=sharing",
+    "https://drive.google.com/file/d/1iNecsZtEElBzRMlhPh6XhUaCKUwnI_pI/view?usp=drive_link",
+    "https://drive.google.com/file/d/1_KN81sLDcig-3pTG9VlGXqqKcuRMJ3Zk/view?usp=drive_link",
+    "https://drive.google.com/file/d/1ihpuhXXZpE1ozNJb_P7WCn1FLP1zHPyb/view?usp=drive_link",
+    "https://drive.google.com/file/d/11sxvfA6-ZHvu3G9c7vjgPDP0oy0j7Nkb/view?usp=drive_link",
+    "https://drive.google.com/file/d/1OKen95v_SKbx33KWO6g--OAk-gNEt4a0/view?usp=drive_link",
+    "https://drive.google.com/file/d/1uSZMHASv9d9-upCP0M26FkLvY38MNyiU/view?usp=drive_link"
+  ].map(driveToDirect);
+
+  // Pros list
+  const pros = [
+    { e:"🍲", t:"I make delicious yummy Sambhar." },
+    { e:"🎶", t:"I help you change all song lyrics into our favourite lyrics (even sad songs become funny)." },
+    { e:"🗺️", t:"I am the map during our rides — short or long." },
+    { e:"😌", t:"I take up with all your nakhras… aapke nakhre main sambhaalthi hoon." },
+    { e:"👂", t:"I’m a good listener without judging you. You won’t agree… but it’s true." },
+    { e:"📣", t:"I’m your biggest cheerleader. Yay." },
+    { e:"🍵", t:"I’m your chai, chicken, kori rotti, neer dosa, masala dosa partner… the food list will go on." },
+    { e:"🌅", t:"I’m always up for impromptu early morning beach plans… or a ride to another state just for breakfast 😛" },
+    { e:"🕺", t:"I’m the one with whom you can vibe to all Bhojpuri songs (hehehehe)." },
+    { e:"😂", t:"I laugh at your lame jokes. (Just kidding… some are actually good 😌)" },
+    { e:"🍗", t:"I share my food unlike you. Bonus: you get more chicken from my plate… sometimes with love and sometimes without love." },
+    { e:"🐱", t:"I am cute 😽" },
+    { e:"🗣️", t:"I might not listen to all your advice… but I listen to your yaapings." },
+    { e:"📖", t:"I listen to your stories 100 times without letting you know you already told me… and I react like it’s the first time." },
+    { e:"📲", t:"I react to ALL the memes you send me on Instagram, FB, WhatsApp, Pinterest and what not..." },
+    { e:"😌", t:"Aye… gendu. The list is big… sab idhar nahi bol sakthi… so darling… maan jaa." }
+  ];
+
+  // Screens
+  const s1 = document.getElementById("screen1");
+  const sYes = document.getElementById("screenYes");
+  const sNo = document.getElementById("screenNo");
+  const sPC = document.getElementById("screenPC");
+
+  function show(screen){
+    [s1, sYes, sNo, sPC].forEach(x => x.classList.remove("active"));
+    screen.classList.add("active");
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+
+  // Music
+  const music = document.getElementById("bgMusic");
+  const muteBtn = document.getElementById("muteBtn");
+  let isPlaying = false;
+
+  async function tryPlay(){
+    try{
+      await music.play();
+      isPlaying = true;
+      muteBtn.textContent = "🔊 sound";
+    }catch(e){
+      isPlaying = false;
+      muteBtn.textContent = "🔇 tap for sound";
+    }
+  }
+
+  muteBtn.addEventListener("click", async ()=>{
+    if(!isPlaying){
+      await tryPlay();
+      return;
+    }
+    music.pause();
+    isPlaying = false;
+    muteBtn.textContent = "🔇 muted";
+  });
+
+  music.volume = 0.25;
+
+  // Pros one-by-one logic
+  let prosIndex = 0;
+
+  const prosOneCard = document.getElementById("prosOneCard");
+  const memeSpot = document.getElementById("memeSpot");
+  const counter = document.getElementById("counter");
+
+  function renderPros(){
+    const item = pros[prosIndex];
+
+    prosOneCard.innerHTML = `
+      <div class="prosCard">
+        <div class="emoji">${item.e}</div>
+        <div class="prosText">${item.t}</div>
+      </div>
+    `;
+
+    counter.textContent = `Pros ${prosIndex+1} of ${pros.length}`;
+
+    // meme after every 2 pros
+    memeSpot.innerHTML = "";
+    if((prosIndex+1) % 2 === 0){
+      const memeIndex = Math.floor((prosIndex) / 2);
+      if(memeIndex < memeLinks.length){
+        memeSpot.innerHTML = `
+          <div class="meme">
+            <img loading="lazy" src="${memeLinks[memeIndex]}" alt="cat meme" />
+          </div>
+        `;
+      }
+    }
+  }
+
+  // Buttons
+  document.getElementById("yesBtn").addEventListener("click", ()=>{
+    prosIndex = 0;
+    renderPros();
+    show(sYes);
+    tryPlay();
+  });
+
+  document.getElementById("noBtn").addEventListener("click", ()=>{
+    show(sNo);
+    tryPlay();
+  });
+
+  document.getElementById("backBtn").addEventListener("click", ()=>{
+    show(s1);
+  });
+
+  document.getElementById("prosConsBtn").addEventListener("click", ()=>{
+    show(sPC);
+  });
+
+  document.getElementById("pcBack").addEventListener("click", ()=>{
+    show(sNo);
+  });
+
+  document.getElementById("finalYes").addEventListener("click", ()=>{
+    prosIndex = 0;
+    renderPros();
+    show(sYes);
+  });
+
+  document.getElementById("nextPros").addEventListener("click", ()=>{
+    if(prosIndex < pros.length - 1){
+      prosIndex++;
+      renderPros();
+    }else{
+      // end message when finished
+      prosOneCard.innerHTML = `
+        <div class="prosCard">
+          <div class="emoji">😌</div>
+          <div class="prosText">
+            Okay baboo. Enough pros. <br/>
+            Now come here. 😼
+          </div>
+        </div>
+      `;
+      memeSpot.innerHTML = "";
+      counter.textContent = "Done 😌";
+    }
+  });
+
+  document.getElementById("prevPros").addEventListener("click", ()=>{
+    if(prosIndex > 0){
+      prosIndex--;
+      renderPros();
+    }else{
+      show(s1);
+    }
+  });
+</script>
+
+</body>
+</html>
